@@ -209,6 +209,8 @@
     $("chosen-name").textContent = b.querySelector(".subject-name").textContent;
     $("chosen-meta").textContent = b.querySelector(".subject-meta").textContent;
     $("chosen-bar").style.width = b.querySelector(".mini-bar > span").style.width || "0";
+    var cs = getComputedStyle(b), box = document.querySelector(".subject-chosen");
+    ["--sc", "--sc-soft", "--sc-edge"].forEach(function (v) { box.style.setProperty(v, cs.getPropertyValue(v).trim()); });
   }
   $("change-subject").addEventListener("click", function () {
     $("view-home").classList.add("picking");
@@ -722,6 +724,7 @@
     $("result-label").textContent = "Hoàn thành · " + quiz.title;
     $("result-score").textContent = quiz.total + "/" + quiz.total;
     var wrongCount = Object.keys(quiz.everWrong).length;
+    showMeme(false);
     $("result-detail").textContent = "Bạn đã thuộc tất cả câu trong lượt này. Số câu từng làm sai: " + wrongCount + ".";
     $("btn-review-wrong").classList.add("hidden");
     $("review-heading").classList.add("hidden");
@@ -812,6 +815,9 @@
     finishExam();
   });
 
+  // Meme "chưa bao giờ thua": hiện khi làm bài tệ
+  function showMeme(on) { var m = $("result-meme"); if (m) m.classList.toggle("hidden", !on); }
+
   function finishExam() {
     if (!quiz || quiz.finished) return;
     quiz.finished = true;
@@ -825,6 +831,7 @@
     $("result-label").textContent = "Kết quả thi thử";
     $("result-score").textContent = (Math.round(correct / items.length * 100) / 10).toString().replace(".", ",") + " điểm";
     $("result-detail").textContent = "Đúng " + correct + "/" + items.length + " câu.";
+    showMeme(correct / items.length < 0.5);
     $("btn-review-wrong").classList.toggle("hidden", lastWrongIds.length === 0);
     $("review-heading").classList.remove("hidden");
     $("review-heading").textContent = "Xem lại bài làm";
@@ -1048,6 +1055,7 @@
   function showResult(label, score, detail, wrongQs) {
     show("result");
     $("result-label").textContent = label;
+    showMeme(false);
     $("result-score").textContent = score;
     $("result-detail").textContent = detail;
     lastWrongIds = wrongQs || [];
@@ -1199,6 +1207,7 @@
       : (quiz.lives <= 0 ? "Hết mạng! " : "Bạn đã đi hết các câu! ") + "Trả lời đúng " + score + " câu.";
     detail += isNew && score > 0 ? " Kỷ lục mới!" : " Kỷ lục của bạn: " + best + " câu.";
     showResult(mode === "speed" ? "Thử thách 60 giây" : "Sinh tồn", score + " câu đúng", detail, wrong);
+    showMeme(mode === "survival" && quiz.lives <= 0);
   }
 
   // ---------- Đọc lướt đáp án ----------
