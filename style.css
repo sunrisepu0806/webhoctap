@@ -607,7 +607,7 @@ body.modal-open { overflow: hidden; }
 @keyframes pop { from { opacity: 0; transform: translateY(8px); } }
 .view:not(.hidden) { animation: fade var(--dur) var(--ease); }
 @media (prefers-reduced-motion: reduce) {
-  *:not(.intro, .intro *), *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  *:not(.intro, .intro *, .thanks-run), *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
 /* ---------- Máy tính bảng ---------- */
@@ -956,3 +956,27 @@ select, input[type=number], input[type=search] { border: 2px solid var(--color-b
   .donate-card { flex-wrap: wrap; }
   .donate-card .primary { width: 100%; }
 }
+
+/* Dải chữ chạy tri ân người ủng hộ */
+.thanks {
+  display: flex; align-items: center; width: 100%; min-height: 36px; padding: 0; gap: 0;
+  border: 0; border-bottom: 2px solid #f5d48a; border-radius: 0; background: #fff8e6;
+  font: 700 13.5px/1 var(--font-body); color: #7a4a00; cursor: pointer; overflow: hidden; text-align: left;
+}
+.thanks:hover { background: #fff2cc; }
+.thanks-tag {
+  flex: none; align-self: stretch; display: flex; align-items: center; padding: 0 12px;
+  background: #f59e0b; color: #fff; font-weight: 900; white-space: nowrap; position: relative; z-index: 1;
+  box-shadow: 6px 0 10px #fff8e6;
+}
+.thanks-track { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
+.thanks-run { display: inline-flex; white-space: nowrap; animation: thanks-scroll 30s linear infinite; will-change: transform; }
+.thanks:hover .thanks-run, .thanks:focus-visible .thanks-run { animation-play-state: paused; }
+.thanks-group { display: inline-flex; }
+.thanks-item { display: inline-flex; align-items: baseline; gap: 6px; padding: 0 22px; position: relative; }
+.thanks-item + .thanks-item::before, .thanks-group + .thanks-group .thanks-item:first-child::before { content: "✦"; position: absolute; left: -5px; color: #f0b44a; font-size: 10px; }
+.thanks-item b { font-weight: 900; color: #5c3700; }
+.thanks-item em { font-style: normal; font-weight: 900; color: #e07800; }
+.thanks-item i { font-style: italic; font-weight: 600; color: #9a6a1e; }
+@keyframes thanks-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 640px) { .thanks { font-size: 12.5px; min-height: 32px; } .thanks-tag { padding: 0 9px; } }

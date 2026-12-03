@@ -831,23 +831,63 @@
   }
 
   // ---------- Quỹ duy trì web (đọc quy.csv: MucTieu, DaNhan, TieuDe) ----------
-  fetch("quy.csv", { cache: "no-cache" })
-    .then(function (r) { if (!r.ok) throw 0; return r.text(); })
-    .then(function (t) {
-      var row = t.replace(/^﻿/, "").trim().split(/\r?\n/)[1];
-      if (!row) return;
-      var c = row.split(","), goal = parseInt(c[0], 10), got = parseInt(c[1], 10) || 0;
-      var title = c.slice(2).join(",").trim() || "Quỹ duy trì web";
-      if (!(goal > 0)) return;
-      var vnd = function (n) { return n.toLocaleString("vi-VN") + "đ"; };
-      document.querySelectorAll(".fund").forEach(function (f) {
-        f.querySelector(".fund-title").textContent = title;
-        f.querySelector(".fund-num").textContent = vnd(got) + " / " + vnd(goal);
-        f.querySelector(".fund-bar > span").style.width = Math.min(100, Math.max(2, got / goal * 100)) + "%";
-        f.classList.remove("hidden");
-      });
-    })
-    .catch(function () { /* không có file quỹ thì ẩn */ });
+  // Số tiền đã nhận = DaNhan trong quy.csv (tiền ẩn danh) + tổng tiền trong ung-ho.csv
+  var vnd = function (n) { return n.toLocaleString("vi-VN") + "đ"; };
+  var getCsv = function (f) {
+    return fetch(f, { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.text() : ""; })
+      .then(function (t) { return t.replace(/^﻿/, "").trim().split(/\r?\n/).slice(1).filter(function (l) { return l.trim(); }); })
+      .catch(function () { return []; });
+  };
+  Promise.all([getCsv("quy.csv"), getCsv("ung-ho.csv")]).then(function (res) {
+    // Người ủng hộ: Ten, SoTien, LoiNhan (tên do người ủng hộ đồng ý công khai)
+    var donors = res[1].map(function (l) {
+      var c = l.split(",");
+      return { name: (c[0] || "").trim(), amount: parseInt((c[1] || "").replace(/\D/g, ""), 10) || 0, note: c.slice(2).join(",").trim() };
+    }).filter(function (d) { return d.name; });
+    var donorSum = donors.reduce(function (s, d) { return s + d.amount; }, 0);
+    renderThanks(donors);
+
+    var c = (res[0][0] || "").split(","), goal = parseInt(c[0], 10);
+    if (!(goal > 0)) return;
+    var got = (parseInt(c[1], 10) || 0) + donorSum;
+    var title = c.slice(2).join(",").trim() || "Quỹ duy trì web";
+    document.querySelectorAll(".fund").forEach(function (f) {
+      f.querySelector(".fund-title").textContent = title;
+      f.querySelector(".fund-num").textContent = vnd(got) + " / " + vnd(goal);
+      f.querySelector(".fund-bar > span").style.width = Math.min(100, Math.max(2, got / goal * 100)) + "%";
+      f.classList.remove("hidden");
+    });
+  });
+
+  // Dải chữ chạy tri ân: mới nhất lên đầu, nhân đôi nội dung để chạy vòng liền mạch
+  function renderThanks(donors) {
+    var run = $("thanks-run"), box = $("thanks");
+    if (!run || !box) return;
+    var items = donors.slice().reverse().map(function (d) {
+      var el = document.createElement("span"); el.className = "thanks-item";
+      var b = document.createElement("b"); b.textContent = d.name; el.appendChild(b);
+      if (d.amount) { var m = document.createElement("em"); m.textContent = vnd(d.amount); el.appendChild(m); }
+      if (d.note) { var n = document.createElement("i"); n.textContent = "“" + d.note + "”"; el.appendChild(n); }
+      return el;
+    });
+    if (!items.length) {
+      var e = document.createElement("span"); e.className = "thanks-item";
+      e.textContent = "Chưa có ai mời trà sữa, bạn làm người đầu tiên nhé 🧋";
+      items = [e];
+    } else {
+      var t = document.createElement("span"); t.className = "thanks-item";
+      t.textContent = "Cảm ơn " + donors.length + " bạn đã ủng hộ web 💛"; items.unshift(t);
+    }
+    var group = document.createElement("span"); group.className = "thanks-group";
+    items.forEach(function (it) { group.appendChild(it); });
+    run.innerHTML = "";
+    run.appendChild(group);
+    run.appendChild(group.cloneNode(true)).setAttribute("aria-hidden", "true");
+    // Tốc độ đều nhau bất kể danh sách dài ngắn: khoảng 60px mỗi giây
+    box.classList.remove("hidden");
+    run.style.animationDuration = Math.max(12, group.scrollWidth / 60) + "s";
+  }
 
   function finishExam() {
     if (!quiz || quiz.finished) return;
