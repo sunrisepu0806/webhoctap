@@ -419,6 +419,8 @@
       b.classList.toggle("active", b.dataset.nav === navFor[view]);
     });
     window.scrollTo(0, 0);
+    // Đang làm bài: ẩn thanh bên, đưa bài làm vào giữa cho tập trung
+    document.body.classList.toggle("focus-mode", view === "quiz");
     if (view !== "quiz" && view !== "result") { stopTimer(); quiz = null; }
     if (view === "home") refreshProgress();
     if (view === "browse") renderBrowse();
