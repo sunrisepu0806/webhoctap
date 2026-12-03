@@ -873,11 +873,9 @@
       if (d.note) { var n = document.createElement("i"); n.textContent = "“" + d.note + "”"; el.appendChild(n); }
       return el;
     });
-    if (!items.length) {
-      var e = document.createElement("span"); e.className = "thanks-item";
-      e.textContent = "Chưa có ai mời trà sữa, bạn làm người đầu tiên nhé 🧋";
-      items = [e];
-    } else {
+    // Chưa có người ủng hộ thì ẩn hẳn dải chữ cho đỡ rối mắt (đã có nút Mời trà sữa ở trên)
+    if (!items.length) { box.classList.add("hidden"); return; }
+    {
       var t = document.createElement("span"); t.className = "thanks-item";
       t.textContent = "Cảm ơn " + donors.length + " bạn đã ủng hộ web 💛"; items.unshift(t);
     }
@@ -892,9 +890,9 @@
       items.forEach(function (it) { group.appendChild(it.cloneNode(true)); });
     }
     run.appendChild(group.cloneNode(true)).setAttribute("aria-hidden", "true");
-    // Tốc độ đều nhau bất kể danh sách dài ngắn: khoảng 60px mỗi giây
+    // Tốc độ chậm, đều nhau bất kể danh sách dài ngắn: khoảng 40px mỗi giây
     box.classList.remove("hidden");
-    run.style.animationDuration = Math.max(12, group.scrollWidth / 60) + "s";
+    run.style.animationDuration = Math.max(20, group.scrollWidth / 40) + "s";
   }
 
   function finishExam() {

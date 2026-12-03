@@ -1062,7 +1062,6 @@ main { max-width: none; margin: 0; padding: var(--space-5) var(--gutter) var(--s
 .sf-grid { max-width: none; padding-left: var(--gutter); padding-right: var(--gutter); }
 .sf-legal { padding-left: var(--gutter); padding-right: var(--gutter); }
 @media (min-width: 1025px) { .sidebar { width: clamp(248px, 15vw, 290px); } }
-@media (min-width: 1600px) { .subject-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); } }
 /* Khi làm bài: cột đọc vừa mắt, canh giữa theo cỡ màn hình */
 body.focus-mode main { max-width: clamp(720px, 62vw, 1040px); margin: 0 auto; }
 /* Vùng bấm tối thiểu 44px, nút không bị bóp trên máy hẹp */
@@ -1107,3 +1106,12 @@ body.focus-mode main { max-width: clamp(720px, 62vw, 1040px); margin: 0 auto; }
 .subject-chosen .chosen-label { color: color-mix(in srgb, var(--sc-edge, var(--color-primary)) 75%, #000); }
 .nav-item.active { color: color-mix(in srgb, var(--nc) 62%, #000); }
 .fund-num { color: #965a00; }
+
+/* ===== Gọn mắt hơn: lưới môn đều cột, chữ không xuống dòng lung tung ===== */
+.subject-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+@media (max-width: 1280px) { .subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .subject-grid { grid-template-columns: 1fr; } }
+.subject-card { align-items: center; }
+.subject-card .subject-name { line-height: 1.3; }
+/* Menu trái: mục đang chọn không dính sát mép */
+@media (min-width: 1025px) { .sidebar { padding: var(--space-4) var(--space-3) var(--space-4) var(--space-4); } }
