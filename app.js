@@ -883,6 +883,12 @@
     items.forEach(function (it) { group.appendChild(it); });
     run.innerHTML = "";
     run.appendChild(group);
+    // Danh sách ngắn thì lặp lại cho kín bề ngang, để chữ chạy liền không bị khoảng trống
+    box.classList.remove("hidden");
+    var need = run.parentNode.clientWidth || window.innerWidth;
+    for (var k = 0; k < 20 && group.scrollWidth < need; k++) {
+      items.forEach(function (it) { group.appendChild(it.cloneNode(true)); });
+    }
     run.appendChild(group.cloneNode(true)).setAttribute("aria-hidden", "true");
     // Tốc độ đều nhau bất kể danh sách dài ngắn: khoảng 60px mỗi giây
     box.classList.remove("hidden");
