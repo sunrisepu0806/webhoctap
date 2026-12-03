@@ -1053,3 +1053,57 @@ body.focus-mode main { max-width: 820px; }
 @media (min-width: 1025px) { .sidebar { height: calc(100vh - var(--topbar-h) - 40px); } }
 body.focus-mode .thanks { display: none; }
 @media (min-width: 1025px) { body.focus-mode .sidebar { height: auto; } }
+
+/* ===== Tràn màn hình: bố cục co giãn theo từng cỡ màn hình ===== */
+:root { --gutter: clamp(16px, 2.6vw, 48px); }
+.topbar-inner { max-width: none; padding: 0 var(--gutter); }
+.layout { max-width: none; margin: 0; }
+main { max-width: none; margin: 0; padding: var(--space-5) var(--gutter) var(--space-7); }
+.sf-grid { max-width: none; padding-left: var(--gutter); padding-right: var(--gutter); }
+.sf-legal { padding-left: var(--gutter); padding-right: var(--gutter); }
+@media (min-width: 1025px) { .sidebar { width: clamp(248px, 15vw, 290px); } }
+@media (min-width: 1600px) { .subject-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); } }
+/* Khi làm bài: cột đọc vừa mắt, canh giữa theo cỡ màn hình */
+body.focus-mode main { max-width: clamp(720px, 62vw, 1040px); margin: 0 auto; }
+/* Vùng bấm tối thiểu 44px, nút không bị bóp trên máy hẹp */
+.menu-btn, .tea-btn, .like-btn, .brand-mark { flex: none; }
+.sf-link { min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 360px) {
+  .brand-by { display: none; }
+  .brand-name { font-size: 16px; }
+  .topbar-right { gap: 6px; }
+}
+@media (max-width: 400px) {
+  .tea-label { display: none; }
+  .tea-btn { width: var(--tap); padding: 0; justify-content: center; }
+  .topbar-inner { gap: var(--space-2); }
+}
+/* Màn cảm ứng: chip và nút biểu tượng đủ 44px để bấm */
+@media (pointer: coarse) {
+  .chip { min-height: 44px; }
+  .star-btn, .star-btn.icon { min-height: 44px; }
+}
+@media (max-width: 640px) { .star-btn { width: 44px; min-height: 44px; } }
+@media (max-width: 400px) { .topbar .ig-link { display: none; } }
+@media (max-width: 360px) {
+  :root { --gutter: 12px; }
+  .topbar-right { gap: 4px; }
+  .like-btn { padding: 6px 8px; }
+}
+
+/* ===== Độ tương phản chữ ≥ 4.5:1 (WCAG AA) — giữ tông màu cũ, chỉ đậm hơn một bậc ===== */
+:root {
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-edge: #1a44b0;
+  --color-success-btn: #15803d;
+  --color-success-edge: #0f5c2c;
+  --color-danger: #c8292f;
+  --color-muted-foreground: #56627a;
+}
+.modes > .card:nth-child(2) button.primary:hover:not(:disabled) { background: #16a34a; border-color: #16a34a; }
+.nav-label { color: #67728b; }
+.tile-meta { color: color-mix(in srgb, var(--tc) 58%, #000); }
+.subject-chosen .chosen-label { color: color-mix(in srgb, var(--sc-edge, var(--color-primary)) 75%, #000); }
+.nav-item.active { color: color-mix(in srgb, var(--nc) 62%, #000); }
+.fund-num { color: #965a00; }
