@@ -1078,3 +1078,6 @@ body.focus-mode main { max-width: clamp(720px, 62vw, 1040px); margin: 0 auto; }
 .thanks-fund { align-items: center; }
 .thanks-mini { display: inline-block; width: 90px; height: 8px; border-radius: 99px; background: #e5e7eb; overflow: hidden; align-self: center; }
 .thanks-mini > span { display: block; height: 100%; border-radius: 99px; background: #111827; }
+/* Dải chữ chạy mờ 50% cho đỡ chói, rê chuột hoặc chọn vào thì rõ lại */
+.thanks { opacity: .5; transition: opacity .2s ease; }
+.thanks:hover, .thanks:focus-visible { opacity: 1; }
