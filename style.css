@@ -906,3 +906,12 @@ select, input[type=number], input[type=search] { border: 2px solid var(--color-b
 .fb-meme { float: right; width: 120px; height: auto; max-height: 160px; object-fit: contain; background: #fff; margin: -4px -4px 4px 12px; border-radius: 14px; border: 3px solid #fff; box-shadow: 0 3px 0 rgba(0,0,0,.08); animation: meme-pop .35s var(--ease); }
 @keyframes meme-pop { from { opacity: 0; transform: scale(.6) rotate(-8deg); } }
 @media (max-width: 640px) { .fb-meme { width: 96px; max-height: 130px; } }
+/* Ô đúng/sai: chữ bên trái tách dòng, meme bên phải */
+.feedback.has-meme { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: start; }
+.feedback.has-meme .explain { grid-column: 1 / -1; }
+.feedback.has-meme .fb-meme { float: none; margin: 0; grid-column: 2; grid-row: 1; }
+.fb-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.fb-title { font-size: 20px; font-weight: 900; line-height: 1.2; }
+.fb-answer { font-size: 16px; font-weight: 800; color: var(--color-foreground); }
+.fb-line { font-size: 14px; font-weight: 700; opacity: .85; }
+@media (max-width: 640px) { .fb-title { font-size: 18px; } .fb-answer { font-size: 15px; } }

@@ -690,10 +690,10 @@
         if (quiz.streak[q.key] >= NEED_STREAK) {
           quiz.mastered++;
           e.mastered = true; e.open = false; p[q.key] = e;
-          note = "Chính xác! Câu này bạn đã thuộc.";
+          note = "Chính xác!\nCâu này bạn đã thuộc.";
         } else {
           insertLater(item.q, 5);
-          note = "Chính xác! Câu này sẽ được hỏi lại thêm " + (NEED_STREAK - quiz.streak[q.key]) + " lần nữa cho chắc.";
+          note = "Chính xác!\nCâu này sẽ được hỏi lại thêm " + (NEED_STREAK - quiz.streak[q.key]) + " lần nữa cho chắc.";
         }
       }
     } else {
@@ -701,7 +701,7 @@
       quiz.streak[q.key] = 0;
       e.mastered = false; e.open = true; e.wrong = (e.wrong || 0) + 1; p[q.key] = e;
       insertLater(item.q, 3);
-      note = "Chưa đúng. Đáp án đúng là " + optionLabel(item, q.answer).replace(/[.\s]+$/, "") + ". Câu này sẽ được hỏi lại.";
+      note = "Chưa đúng!\nĐáp án đúng: " + optionLabel(item, q.answer).replace(/[.\s]+$/, "") + "\nCâu này sẽ được hỏi lại.";
     }
     saveProgress(p);
     showFeedback(ok, note, q.explain);
@@ -942,7 +942,14 @@
       img.onerror = function () { img.remove(); };
       fb.classList.add("has-meme"); fb.appendChild(img);
     }
-    var s = document.createElement("strong"); s.textContent = note; fb.appendChild(s);
+    // Dòng đầu là tiêu đề to, các dòng sau tách riêng cho dễ đọc
+    var txt = document.createElement("div"); txt.className = "fb-text";
+    String(note).split("\n").forEach(function (line, i) {
+      var el = document.createElement(i === 0 ? "strong" : "div");
+      el.className = i === 0 ? "fb-title" : (/^Đáp án/.test(line) ? "fb-answer" : "fb-line");
+      el.textContent = line; txt.appendChild(el);
+    });
+    fb.appendChild(txt);
     if (explain) {
       var e = document.createElement("div"); e.className = "explain";
       e.innerHTML = icon("bulb", 18) + "<span></span>"; e.lastChild.textContent = explain; fb.appendChild(e);
@@ -1200,7 +1207,7 @@
       quiz.wrong.push(item.q);
       recordAnswer(item.q, false);
       if (quiz.mode === "survival") quiz.lives--;
-      showFeedback(false, "Đáp án đúng: " + optionLabel(item, item.q.answer), quiz.mode === "survival" ? item.q.explain : "");
+      showFeedback(false, "Sai rồi!\nĐáp án đúng: " + optionLabel(item, item.q.answer), quiz.mode === "survival" ? item.q.explain : "");
     }
     updateGameHead();
     var delay = ok ? 450 : (quiz.mode === "survival" ? 1800 : 1100);
