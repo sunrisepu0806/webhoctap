@@ -700,8 +700,8 @@
       quiz.everWrong[q.key] = true;
       quiz.streak[q.key] = 0;
       e.mastered = false; e.open = true; e.wrong = (e.wrong || 0) + 1; p[q.key] = e;
-      insertLater(item.q, 3);
-      note = "Chưa đúng!\nĐáp án đúng: " + optionLabel(item, q.answer).replace(/[.\s]+$/, "") + "\nCâu này sẽ được hỏi lại.";
+      insertLater(item.q, 0); // làm lại ngay câu vừa sai (đáp án được xáo lại)
+      note = "Chưa đúng!\nĐáp án đúng: " + optionLabel(item, q.answer).replace(/[.\s]+$/, "") + "\nĐáp án đã được xáo lại, làm lại ngay câu này nhé.";
     }
     saveProgress(p);
     showFeedback(ok, note, q.explain);
@@ -710,6 +710,7 @@
     $("quiz-bar").style.width = (100 * quiz.mastered / quiz.total) + "%";
     $("btn-next").disabled = false;
     if (!quiz.queue.length) $("btn-next").textContent = "Xem kết quả";
+    else if (!ok) $("btn-next").textContent = "Làm lại câu này ↻";
     $("btn-next").focus();
   }
 
