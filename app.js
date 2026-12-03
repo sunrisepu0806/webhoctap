@@ -1,4 +1,4 @@
-/* Mác Ơi Cứu Em — chạy hoàn toàn trên trình duyệt, không cần máy chủ hay đăng nhập. */
+/* Hết Cứu — chạy hoàn toàn trên trình duyệt, không cần máy chủ hay đăng nhập. */
 (function () {
   "use strict";
 

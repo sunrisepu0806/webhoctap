@@ -1,4 +1,4 @@
-# Hướng dẫn sử dụng Mác Ơi Cứu Em
+# Hướng dẫn sử dụng Hết Cứu
 
 Web chạy hoàn toàn trên trình duyệt: miễn phí, không cần đăng nhập, không cần máy chủ.
 
