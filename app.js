@@ -922,10 +922,26 @@
     return o ? o.text : key;
   }
 
+  // Meme sau mỗi câu: ảnh trong img/meme (dung-1..6, sai-1..9), không lặp lại ảnh vừa hiện
+  var MEME_COUNT = { dung: 6, sai: 9 }, lastMeme = "";
+  function pickMeme(ok) {
+    var kind = ok ? "dung" : "sai", src;
+    do { src = "img/meme/" + kind + "-" + (1 + Math.floor(Math.random() * MEME_COUNT[kind])) + ".jpg"; }
+    while (src === lastMeme && MEME_COUNT[kind] > 1);
+    lastMeme = src;
+    return src;
+  }
+
   function showFeedback(ok, note, explain) {
     var fb = $("q-feedback");
     fb.className = "feedback " + (ok ? "ok" : "bad");
     fb.innerHTML = "";
+    if (quiz && (quiz.mode === "practice" || (quiz.mode === "survival" && !ok))) {
+      var img = document.createElement("img");
+      img.className = "fb-meme"; img.alt = ""; img.src = pickMeme(ok);
+      img.onerror = function () { img.remove(); };
+      fb.classList.add("has-meme"); fb.appendChild(img);
+    }
     var s = document.createElement("strong"); s.textContent = note; fb.appendChild(s);
     if (explain) {
       var e = document.createElement("div"); e.className = "explain";

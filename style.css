@@ -901,3 +901,8 @@ select, input[type=number], input[type=search] { border: 2px solid var(--color-b
 .meme img { display: block; width: 100%; height: auto; }
 .meme figcaption { padding: 10px 14px; font-weight: 900; font-size: 16px; line-height: 1.4; color: #fff; background: linear-gradient(90deg, #7f1d1d, #b91c1c); }
 @keyframes meme-in { from { opacity: 0; transform: scale(.92) rotate(-2deg); } }
+/* Meme nhỏ trong ô đúng/sai */
+.feedback.has-meme { display: flow-root; }
+.fb-meme { float: right; width: 120px; height: auto; max-height: 160px; object-fit: contain; background: #fff; margin: -4px -4px 4px 12px; border-radius: 14px; border: 3px solid #fff; box-shadow: 0 3px 0 rgba(0,0,0,.08); animation: meme-pop .35s var(--ease); }
+@keyframes meme-pop { from { opacity: 0; transform: scale(.6) rotate(-8deg); } }
+@media (max-width: 640px) { .fb-meme { width: 96px; max-height: 130px; } }
