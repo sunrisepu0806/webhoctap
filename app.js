@@ -356,7 +356,7 @@
             })
         : Promise.resolve(parseCSV(reader.result));
       p.then(function (rows) { useBank(rowsToQuestions(rows), file.name); })
-        .catch(function (err) { alert("Không đọc được file: " + err.message); });
+        .catch(function (err) { toast("Không đọc được file: " + err.message); });
     };
     if (isExcel) reader.readAsArrayBuffer(file); else reader.readAsText(file, "utf-8");
   });
@@ -647,7 +647,7 @@
     var p = loadProgress();
     var pending = opts.all ? questions.slice() : questions.filter(function (q) { return !(p[q.key] && p[q.key].mastered); });
     if (!pending.length) {
-      alert(opts.empty || "Bạn đã thuộc hết các câu này rồi! Bấm “Học lại từ đầu” nếu muốn ôn lại.");
+      toast(opts.empty || "Bạn đã thuộc hết các câu này rồi! Bấm “Học lại từ đầu” nếu muốn ôn lại.");
       return;
     }
     quiz = {
@@ -810,7 +810,7 @@
       if (left <= 0) {
         stopTimer();
         if (quiz.mode === "speed") { finishGame(); return; }
-        alert("Hết giờ! Bài làm được nộp tự động."); finishExam();
+        finishExam(); toast("Hết giờ! Bài làm đã được nộp tự động.");
       }
     };
     tick();
