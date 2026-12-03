@@ -50,6 +50,9 @@
         </span>
       </button>
       <div class="topbar-right">
+        <button class="tea-btn" data-go="about" data-open="donate" type="button" title="Mời tác giả ly trà sữa">
+          <span class="tea-ic" aria-hidden="true">🧋</span><span class="tea-label">Mời trà sữa</span>
+        </button>
         <button id="like-btn" class="like-btn" type="button" aria-pressed="false" title="Thích web này">
           <svg class="like-heart" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
           <span class="like-label">Thích</span>
@@ -326,6 +329,15 @@
           <img src="img/meme-thua.jpg" alt="Meme: bộ xương mặc áo đỏ giơ hai khẩu súng giữa biển lửa" loading="lazy" onerror="this.closest('figure').remove()">
           <figcaption>“Chị Liễu thắng rồi đấy, nhưng em chưa bao giờ thua.”</figcaption>
         </figure>
+        <div id="result-donate" class="donate-card hidden">
+          <span class="donate-ic" aria-hidden="true">🧋</span>
+          <div class="donate-body">
+            <strong id="donate-title">Điểm đẹp quá!</strong>
+            <span>Nếu web giúp được bạn, mời mình ly trà sữa để duy trì web nhé.</span>
+            <div class="fund hidden"><div class="fund-top"><span class="fund-title"></span><span class="fund-num"></span></div><div class="fund-bar"><span></span></div></div>
+          </div>
+          <button class="primary small-btn" data-go="about" data-open="donate" type="button">Mời trà sữa</button>
+        </div>
         <div class="row center-row">
           <button id="btn-review-wrong" class="primary" type="button">Ôn lại các câu sai</button>
           <button class="ghost" data-go="home" type="button">Về trang chủ</button>
@@ -394,6 +406,7 @@
 
         <details class="wm-donate" id="wm-donate">
           <summary>Xem mã QR &amp; số tài khoản</summary>
+          <div class="fund hidden"><div class="fund-top"><span class="fund-title"></span><span class="fund-num"></span></div><div class="fund-bar"><span></span></div></div>
           <div class="wm-donate-body">
             <img class="wm-qr" src="img/mbbank-qr.png" alt="Mã VietQR MB Bank – NGUYEN VAN PHU – 8777999998888" width="240" height="283" loading="lazy">
             <div class="wm-donate-info">

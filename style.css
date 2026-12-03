@@ -915,3 +915,44 @@ select, input[type=number], input[type=search] { border: 2px solid var(--color-b
 .fb-answer { font-size: 16px; font-weight: 800; color: var(--color-foreground); }
 .fb-line { font-size: 14px; font-weight: 700; opacity: .85; }
 @media (max-width: 640px) { .fb-title { font-size: 18px; } .fb-answer { font-size: 15px; } }
+
+/* Nút "Mời trà sữa" trên thanh trên */
+.tea-btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px;
+  border-radius: var(--radius-full); border: 2px solid #f5c26b; background: #fff7e0; color: #9a5b00;
+  font-size: 13px; font-weight: 800; box-shadow: 0 3px 0 #f0b44a;
+  transition: transform 80ms ease, box-shadow 80ms ease, background-color var(--dur-fast) var(--ease);
+}
+.tea-btn:hover { background: #ffefc2; }
+.tea-btn:active { transform: translateY(3px); box-shadow: none; }
+.tea-ic { font-size: 16px; line-height: 1; display: inline-block; }
+.tea-btn:hover .tea-ic { animation: tea-wiggle .5s ease; }
+@keyframes tea-wiggle { 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
+
+/* Thẻ xin ủng hộ ở màn kết quả */
+.donate-card {
+  display: flex; align-items: center; gap: var(--space-3); max-width: 520px; margin: var(--space-4) auto 0;
+  padding: var(--space-4); text-align: left; border-radius: var(--radius-lg);
+  background: #fff7e0; border: 2px solid #f5c26b; box-shadow: 0 4px 0 #f0b44a; animation: meme-in .45s var(--ease);
+}
+.donate-ic { flex: none; font-size: 34px; line-height: 1; }
+.donate-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.donate-body strong { font-size: 16px; font-weight: 900; color: #7a4a00; }
+.donate-body > span { font-size: 14px; color: #8a6420; }
+.donate-card .primary { flex: none; background: #f59e0b; border-color: #f59e0b; box-shadow: 0 4px 0 #c97f06; }
+.donate-card .primary:hover:not(:disabled) { background: #fbb02d; border-color: #fbb02d; }
+
+/* Thanh mục tiêu quỹ */
+.fund { margin-top: 8px; }
+.wm-donate > .fund { margin: 0 var(--space-4) var(--space-3); }
+.fund-top { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 800; color: var(--color-muted-foreground); }
+.fund-num { color: #b36b00; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fund-bar { height: 12px; margin-top: 4px; border-radius: 99px; background: #fde8bd; overflow: hidden; }
+.fund-bar > span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #f59e0b, #f97316); }
+
+@media (max-width: 640px) {
+  .tea-label { display: none; }
+  .tea-btn { min-height: var(--tap); padding: 6px 10px; }
+  .donate-card { flex-wrap: wrap; }
+  .donate-card .primary { width: 100%; }
+}

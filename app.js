@@ -430,7 +430,13 @@
     b.addEventListener("click", function () {
       var target = b.dataset.go;
       closeMenu();
-      if (target === "about") { $("wm-donate").open = b.dataset.open === "donate"; openWelcome(); return; }
+      if (target === "about") {
+        var wantDonate = b.dataset.open === "donate";
+        $("wm-donate").open = wantDonate;
+        openWelcome();
+        if (wantDonate) setTimeout(function () { $("wm-donate").scrollIntoView({ block: "start" }); }, 50);
+        return;
+      }
       if (quiz && quiz.mode === "exam" && !quiz.finished && !confirm("Thoát sẽ huỷ bài thi đang làm. Thoát?")) return;
       show(target);
     });
@@ -725,7 +731,7 @@
     $("result-label").textContent = "Hoàn thành · " + quiz.title;
     $("result-score").textContent = quiz.total + "/" + quiz.total;
     var wrongCount = Object.keys(quiz.everWrong).length;
-    showMeme(false);
+    showMeme(false); showDonate("Thuộc hết rồi, giỏi quá!");
     $("result-detail").textContent = "Bạn đã thuộc tất cả câu trong lượt này. Số câu từng làm sai: " + wrongCount + ".";
     $("btn-review-wrong").classList.add("hidden");
     $("review-heading").classList.add("hidden");
@@ -818,6 +824,30 @@
 
   // Meme "chưa bao giờ thua": hiện khi làm bài tệ
   function showMeme(on) { var m = $("result-meme"); if (m) m.classList.toggle("hidden", !on); }
+  // Thẻ "Mời trà sữa": chỉ hiện lúc người học đang vui (điểm cao, kỷ lục mới, thuộc hết)
+  function showDonate(title) {
+    $("result-donate").classList.toggle("hidden", !title);
+    if (title) $("donate-title").textContent = title;
+  }
+
+  // ---------- Quỹ duy trì web (đọc quy.csv: MucTieu, DaNhan, TieuDe) ----------
+  fetch("quy.csv", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw 0; return r.text(); })
+    .then(function (t) {
+      var row = t.replace(/^﻿/, "").trim().split(/\r?\n/)[1];
+      if (!row) return;
+      var c = row.split(","), goal = parseInt(c[0], 10), got = parseInt(c[1], 10) || 0;
+      var title = c.slice(2).join(",").trim() || "Quỹ duy trì web";
+      if (!(goal > 0)) return;
+      var vnd = function (n) { return n.toLocaleString("vi-VN") + "đ"; };
+      document.querySelectorAll(".fund").forEach(function (f) {
+        f.querySelector(".fund-title").textContent = title;
+        f.querySelector(".fund-num").textContent = vnd(got) + " / " + vnd(goal);
+        f.querySelector(".fund-bar > span").style.width = Math.min(100, Math.max(2, got / goal * 100)) + "%";
+        f.classList.remove("hidden");
+      });
+    })
+    .catch(function () { /* không có file quỹ thì ẩn */ });
 
   function finishExam() {
     if (!quiz || quiz.finished) return;
@@ -832,7 +862,7 @@
     $("result-label").textContent = "Kết quả thi thử";
     $("result-score").textContent = (Math.round(correct / items.length * 100) / 10).toString().replace(".", ",") + " điểm";
     $("result-detail").textContent = "Đúng " + correct + "/" + items.length + " câu.";
-    showMeme(correct / items.length < 0.5);
+    showMeme(correct / items.length < 0.5); showDonate(correct / items.length >= 0.8 ? "Điểm đẹp quá!" : "");
     $("btn-review-wrong").classList.toggle("hidden", lastWrongIds.length === 0);
     $("review-heading").classList.remove("hidden");
     $("review-heading").textContent = "Xem lại bài làm";
@@ -1079,7 +1109,7 @@
   function showResult(label, score, detail, wrongQs) {
     show("result");
     $("result-label").textContent = label;
-    showMeme(false);
+    showMeme(false); showDonate("");
     $("result-score").textContent = score;
     $("result-detail").textContent = detail;
     lastWrongIds = wrongQs || [];
@@ -1231,7 +1261,7 @@
       : (quiz.lives <= 0 ? "Hết mạng! " : "Bạn đã đi hết các câu! ") + "Trả lời đúng " + score + " câu.";
     detail += isNew && score > 0 ? " Kỷ lục mới!" : " Kỷ lục của bạn: " + best + " câu.";
     showResult(mode === "speed" ? "Thử thách 60 giây" : "Sinh tồn", score + " câu đúng", detail, wrong);
-    showMeme(mode === "survival" && quiz.lives <= 0);
+    showMeme(mode === "survival" && quiz.lives <= 0); showDonate(isNew && score >= 5 ? "Kỷ lục mới, đỉnh quá!" : "");
   }
 
   // ---------- Đọc lướt đáp án ----------
