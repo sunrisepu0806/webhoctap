@@ -1045,6 +1045,12 @@
       var e = document.createElement("div"); e.className = "explain";
       e.innerHTML = icon("bulb", 18) + "<span></span>"; e.lastChild.textContent = explain; fb.appendChild(e);
     }
+    // Màn thấp thì cuộn nhẹ cho thấy phần đáp án, nút "Câu tiếp" đã dính sẵn ở đáy
+    var r = fb.getBoundingClientRect();
+    if (r.bottom > window.innerHeight - 100) {
+      var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      fb.scrollIntoView({ block: "nearest", behavior: still ? "auto" : "smooth" });
+    }
   }
 
   $("btn-next").addEventListener("click", function () {
