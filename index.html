@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261203d">
+  <link rel="stylesheet" href="style.css?v=20261203e">
 </head>
 <body>
   <div id="intro" class="intro" aria-hidden="true">
@@ -329,8 +329,8 @@
         <p class="score" id="result-score"></p>
         <p id="result-detail" class="muted"></p>
         <figure id="result-meme" class="meme hidden">
-          <img src="img/meme-thua.jpg" alt="Meme: bộ xương mặc áo đỏ giơ hai khẩu súng giữa biển lửa" loading="lazy" onerror="this.closest('figure').remove()">
-          <figcaption>“Chị Liễu thắng rồi đấy, nhưng em chưa bao giờ thua.”</figcaption>
+          <img id="result-meme-img" src="img/meme-thua.jpg" alt="" loading="lazy" onerror="this.closest('figure').classList.add('hidden')">
+          <figcaption id="result-meme-cap"></figcaption>
         </figure>
         <div id="result-donate" class="donate-card hidden">
           <span class="donate-ic" aria-hidden="true">🧋</span>
@@ -436,7 +436,7 @@
   </div>
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261203d"></script>
+  <script src="app.js?v=20261203e"></script>
   <script src="like.js"></script>
 </body>
 </html>

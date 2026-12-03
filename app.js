@@ -733,7 +733,7 @@
     $("result-label").textContent = "Hoàn thành · " + quiz.title;
     $("result-score").textContent = quiz.total + "/" + quiz.total;
     var wrongCount = Object.keys(quiz.everWrong).length;
-    showMeme(false); showDonate("Thuộc hết rồi, giỏi quá!");
+    showMeme("cao"); showDonate("Thuộc hết rồi, giỏi quá!");
     $("result-detail").textContent = "Bạn đã thuộc tất cả câu trong lượt này. Số câu từng làm sai: " + wrongCount + ".";
     $("btn-review-wrong").classList.add("hidden");
     $("review-heading").classList.add("hidden");
@@ -825,7 +825,21 @@
   });
 
   // Meme "chưa bao giờ thua": hiện khi làm bài tệ
-  function showMeme(on) { var m = $("result-meme"); if (m) m.classList.toggle("hidden", !on); }
+  // Meme màn kết quả theo mức điểm: cao = mèo ồ, giữa = Chị Liễu, thấp = toang rồi
+  var RESULT_MEMES = {
+    cao: { src: "img/meme-cao.jpg", alt: "Meme: mèo trắng tròn mắt ngạc nhiên", cap: "Ồ… điểm cao vậy luôn hả?" },
+    giua: { src: "img/meme-thua.jpg", alt: "Meme: bộ xương mặc áo đỏ giơ hai khẩu súng giữa biển lửa", cap: "“Chị Liễu thắng rồi đấy, nhưng em chưa bao giờ thua.”" },
+    toang: { src: "img/meme-toang.jpg", alt: "Meme: chàng trai đứng trong bóng tối, chữ “Toang rồi!”", cap: "Không sao, ôn lại câu sai rồi thi lại nhé!" }
+  };
+  function showMeme(kind) {
+    var m = $("result-meme"), d = kind && RESULT_MEMES[kind];
+    if (!m) return;
+    m.classList.toggle("hidden", !d);
+    if (!d) return;
+    $("result-meme-img").src = d.src; $("result-meme-img").alt = d.alt;
+    $("result-meme-cap").textContent = d.cap;
+  }
+  function memeForRate(r) { return r >= 0.8 ? "cao" : r >= 0.4 ? "giua" : "toang"; }
   // Thẻ "Mời trà sữa": chỉ hiện lúc người học đang vui (điểm cao, kỷ lục mới, thuộc hết)
   function showDonate(title) {
     $("result-donate").classList.toggle("hidden", !title);
@@ -922,7 +936,7 @@
     $("result-label").textContent = "Kết quả thi thử";
     $("result-score").textContent = (Math.round(correct / items.length * 100) / 10).toString().replace(".", ",") + " điểm";
     $("result-detail").textContent = "Đúng " + correct + "/" + items.length + " câu.";
-    showMeme(correct / items.length < 0.5); showDonate(correct / items.length >= 0.8 ? "Điểm đẹp quá!" : "");
+    showMeme(memeForRate(correct / items.length)); showDonate(correct / items.length >= 0.8 ? "Điểm đẹp quá!" : "");
     $("btn-review-wrong").classList.toggle("hidden", lastWrongIds.length === 0);
     $("review-heading").classList.remove("hidden");
     $("review-heading").textContent = "Xem lại bài làm";
@@ -1175,7 +1189,7 @@
   function showResult(label, score, detail, wrongQs) {
     show("result");
     $("result-label").textContent = label;
-    showMeme(false); showDonate("");
+    showMeme(""); showDonate("");
     $("result-score").textContent = score;
     $("result-detail").textContent = detail;
     lastWrongIds = wrongQs || [];
@@ -1327,7 +1341,7 @@
       : (quiz.lives <= 0 ? "Hết mạng! " : "Bạn đã đi hết các câu! ") + "Trả lời đúng " + score + " câu.";
     detail += isNew && score > 0 ? " Kỷ lục mới!" : " Kỷ lục của bạn: " + best + " câu.";
     showResult(mode === "speed" ? "Thử thách 60 giây" : "Sinh tồn", score + " câu đúng", detail, wrong);
-    showMeme(mode === "survival" && quiz.lives <= 0); showDonate(isNew && score >= 5 ? "Kỷ lục mới, đỉnh quá!" : "");
+    showMeme(isNew && score >= 5 ? "cao" : (mode === "survival" && quiz.lives <= 0 ? (score >= 5 ? "giua" : "toang") : "")); showDonate(isNew && score >= 5 ? "Kỷ lục mới, đỉnh quá!" : "");
   }
 
   // ---------- Đọc lướt đáp án ----------
