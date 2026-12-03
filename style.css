@@ -988,3 +988,16 @@ select, input[type=number], input[type=search] { border: 2px solid var(--color-b
 .thanks-item em { color: #fcd34d; }
 .thanks-item i { color: #d1d5db; }
 .thanks-item + .thanks-item::before, .thanks-group + .thanks-group .thanks-item:first-child::before { color: #6b7280; }
+/* Dải tri ân kiểu chữ meme: chữ trắng viền đen trên nền sáng */
+.thanks { background: #fff8e6; border-bottom: 2px solid #f5d48a; min-height: 40px; }
+.thanks:hover { background: #fff2cc; }
+.thanks-item, .thanks-item b, .thanks-item em, .thanks-item i {
+  color: #fff; font-weight: 900; font-size: 15px; letter-spacing: .01em;
+  -webkit-text-stroke: 0; paint-order: stroke fill;
+  text-shadow: -1.5px -1.5px 0 #000, 1.5px -1.5px 0 #000, -1.5px 1.5px 0 #000, 1.5px 1.5px 0 #000,
+               0 -1.5px 0 #000, 0 1.5px 0 #000, -1.5px 0 0 #000, 1.5px 0 0 #000, 0 3px 0 rgba(0,0,0,.25);
+}
+.thanks-item em { color: #ffd43b; }
+.thanks-item i { font-style: italic; }
+.thanks-item + .thanks-item::before, .thanks-group + .thanks-group .thanks-item:first-child::before { color: #111827; text-shadow: none; }
+@media (max-width: 640px) { .thanks-item, .thanks-item b, .thanks-item em, .thanks-item i { font-size: 13.5px; } .thanks { min-height: 36px; } }
