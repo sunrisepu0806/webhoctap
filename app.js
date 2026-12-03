@@ -848,22 +848,24 @@
       return { name: (c[0] || "").trim(), amount: parseInt((c[1] || "").replace(/\D/g, ""), 10) || 0, note: c.slice(2).join(",").trim() };
     }).filter(function (d) { return d.name; });
     var donorSum = donors.reduce(function (s, d) { return s + d.amount; }, 0);
-    renderThanks(donors);
 
-    var c = (res[0][0] || "").split(","), goal = parseInt(c[0], 10);
-    if (!(goal > 0)) return;
-    var got = (parseInt(c[1], 10) || 0) + donorSum;
-    var title = c.slice(2).join(",").trim() || "Quỹ duy trì web";
-    document.querySelectorAll(".fund").forEach(function (f) {
-      f.querySelector(".fund-title").textContent = title;
-      f.querySelector(".fund-num").textContent = vnd(got) + " / " + vnd(goal);
-      f.querySelector(".fund-bar > span").style.width = Math.min(100, Math.max(2, got / goal * 100)) + "%";
-      f.classList.remove("hidden");
-    });
+    var c = (res[0][0] || "").split(","), goal = parseInt(c[0], 10), fund = null;
+    if (goal > 0) {
+      var got = (parseInt(c[1], 10) || 0) + donorSum;
+      var title = c.slice(2).join(",").trim() || "Quỹ duy trì web";
+      fund = { title: title, got: got, goal: goal };
+      document.querySelectorAll(".fund").forEach(function (f) {
+        f.querySelector(".fund-title").textContent = title;
+        f.querySelector(".fund-num").textContent = vnd(got) + " / " + vnd(goal);
+        f.querySelector(".fund-bar > span").style.width = Math.min(100, Math.max(2, got / goal * 100)) + "%";
+        f.classList.remove("hidden");
+      });
+    }
+    renderThanks(donors, fund);
   });
 
   // Dải chữ chạy tri ân: mới nhất lên đầu, nhân đôi nội dung để chạy vòng liền mạch
-  function renderThanks(donors) {
+  function renderThanks(donors, fund) {
     var run = $("thanks-run"), box = $("thanks");
     if (!run || !box) return;
     var items = donors.slice().reverse().map(function (d) {
@@ -873,11 +875,23 @@
       if (d.note) { var n = document.createElement("i"); n.textContent = "“" + d.note + "”"; el.appendChild(n); }
       return el;
     });
-    // Chưa có người ủng hộ thì ẩn hẳn dải chữ cho đỡ rối mắt (đã có nút Mời trà sữa ở trên)
-    if (!items.length) { box.classList.add("hidden"); return; }
-    {
+    var hasFund = fund && fund.got > 0;
+    // Chưa có ai ủng hộ (kể cả ẩn danh) thì ẩn hẳn dải chữ cho đỡ rối mắt
+    if (!items.length && !hasFund) { box.classList.add("hidden"); return; }
+    if (items.length) {
       var t = document.createElement("span"); t.className = "thanks-item";
       t.textContent = "Cảm ơn " + donors.length + " bạn đã ủng hộ web 💛"; items.unshift(t);
+    }
+    // Tiến độ quỹ chạy đầu tiên: "Quỹ duy trì web 2027: 70.000đ / 200.000đ (35%)"
+    if (hasFund) {
+      var pct = Math.min(100, Math.round(fund.got / fund.goal * 100));
+      var fp = document.createElement("span"); fp.className = "thanks-item thanks-fund";
+      var fb = document.createElement("b"); fb.textContent = fund.title + ":"; fp.appendChild(fb);
+      var fe = document.createElement("em"); fe.textContent = vnd(fund.got) + " / " + vnd(fund.goal); fp.appendChild(fe);
+      var bar = document.createElement("span"); bar.className = "thanks-mini"; bar.setAttribute("aria-hidden", "true");
+      var fill = document.createElement("span"); fill.style.width = Math.max(4, pct) + "%"; bar.appendChild(fill); fp.appendChild(bar);
+      var fpct = document.createElement("span"); fpct.textContent = pct >= 100 ? "đủ rồi, cảm ơn mọi người! 🎉" : pct + "%"; fp.appendChild(fpct);
+      items.unshift(fp);
     }
     var group = document.createElement("span"); group.className = "thanks-group";
     items.forEach(function (it) { group.appendChild(it); });
