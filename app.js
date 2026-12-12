@@ -210,7 +210,8 @@
     $("chosen-meta").textContent = b.querySelector(".subject-meta").textContent;
     $("chosen-bar").style.width = b.querySelector(".mini-bar > span").style.width || "0";
     var cs = getComputedStyle(b), box = document.querySelector(".subject-chosen");
-    ["--sc", "--sc-soft", "--sc-edge"].forEach(function (v) { box.style.setProperty(v, cs.getPropertyValue(v).trim()); });
+    // Chỉ chép màu chính của môn; nền nhạt và viền do CSS tự tính theo giao diện sáng/tối
+    box.style.setProperty("--sc", cs.getPropertyValue("--sc").trim());
   }
   $("change-subject").addEventListener("click", function () {
     $("view-home").classList.add("picking");
@@ -451,6 +452,31 @@
     $("sidebar-backdrop").classList.add("hidden");
     $("menu-btn").setAttribute("aria-expanded", "false");
   }
+  // ---------- Giao diện sáng/tối ----------
+  function applyTheme(t, save) {
+    var dark = t === "dark";
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(dark));
+      if (b.classList.contains("theme-btn")) b.setAttribute("aria-label", dark ? "Bật giao diện sáng" : "Bật giao diện tối");
+      var l = b.querySelector(".theme-label"); if (l) l.textContent = dark ? "Giao diện sáng" : "Giao diện tối";
+    });
+    var m = $("meta-theme"); if (m) m.setAttribute("content", dark ? "#0f1422" : "#2563eb");
+    if (save) { try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {} }
+  }
+  applyTheme(document.documentElement.getAttribute("data-theme"));
+  document.querySelectorAll("[data-theme-toggle]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
+    });
+  });
+  // Chưa tự chọn thì đi theo máy khi máy đổi sáng/tối
+  if (window.matchMedia) {
+    var mq = matchMedia("(prefers-color-scheme: dark)");
+    var onSys = function (e) { var saved = null; try { saved = localStorage.getItem("theme"); } catch (er) {} if (!saved) applyTheme(e.matches ? "dark" : "light"); };
+    if (mq.addEventListener) mq.addEventListener("change", onSys); else if (mq.addListener) mq.addListener(onSys);
+  }
+
   $("menu-btn").addEventListener("click", function () {
     var open = !document.body.classList.contains("menu-open");
     document.body.classList.toggle("menu-open", open);
